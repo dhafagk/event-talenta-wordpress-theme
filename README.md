@@ -43,6 +43,11 @@ Before installing this WordPress theme, ensure you have:
 
 ## Installation
 
+### Option 1: Import Using Local WP (Easiest + Recommended)
+
+1. Download the Zip file from here: https://drive.google.com/file/d/1bURXMRudcVJMety2rhYHV06mcuqzwcvf/view?usp=sharing
+2. Import the Zip file when create new project
+
 ### Option 2: WordPress Admin Installation
 
 1. Create a zip file of the theme
@@ -55,12 +60,14 @@ Before installing this WordPress theme, ensure you have:
 
 ### 1. Basic Theme Setup
 
-1. **Activate the Theme**
+1. **Require plugin Pods**
+
+2. **Activate the Theme**
 
    - Go to **Appearance → Themes**
    - Click **Activate** on Event Talenta
 
-2. **Configure Site Identity**
+3. **Configure Site Identity**
    - Go to **Appearance → Customize → Site Identity**
    - Set your site title, tagline, and logo
 
@@ -118,51 +125,15 @@ Before installing this WordPress theme, ensure you have:
 
 2. **Alternative Method**
    - Create a page with slug `upcoming-events`
-   - The theme will automatically use `page-upcoming-events.php`
+   - The theme will automatically use `pages/upcoming-events.php`
 
-## Development
-
-### Development Commands
-
-```bash
-# Watch SASS files and compile to CSS (development)
-npm run watch
-
-# Compile SASS to CSS (production)
-npm run compile:css
-
-# Generate RTL stylesheet
-npm run compile:rtl
-
-# Lint SCSS files
-npm run lint:scss
-
-# Lint JavaScript files
-npm run lint:js
-
-# Create distribution bundle
-npm run bundle
-```
-
-### PHP Development
-
-```bash
-# Check PHP code against WordPress Coding Standards
-composer lint:wpcs
-
-# Check PHP files for syntax errors
-composer lint:php
-
-# Generate translation POT file
-composer make-pot
-```
-
-### File Structure
+## File Structure
 
 ```
 event-talenta/
 ├── archive-event.php          # Event archive template
-├── page-upcoming-events.php   # Upcoming events page template
+├── pages/                     # Custom page templates
+│   └── upcoming-events.php    # Upcoming Events page template
 ├── functions.php              # Theme functions and shortcodes
 ├── header.php                 # Site header
 ├── footer.php                 # Site footer
@@ -203,41 +174,6 @@ event-talenta/
 2. **Shortcode Customization**
    - Edit `event_talenta_upcoming_events_shortcode()` in `functions.php`
    - Add custom parameters and styling
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Events Not Displaying**
-
-   - Ensure custom fields are properly set
-   - Check event dates are in correct format (YYYY-MM-DD)
-   - Verify Events post type is registered
-
-2. **Shortcode Not Working**
-
-   - Check shortcode syntax: `[upcoming_events]`
-   - Ensure functions.php loads properly
-   - Clear any caching plugins
-
-3. **Styling Issues**
-   - Run `npm run compile:css` to rebuild styles
-   - Clear browser cache
-   - Check for CSS conflicts
-
-### Getting Help
-
-- Check WordPress error logs
-- Enable WordPress debugging: `define('WP_DEBUG', true);`
-- Verify all dependencies are installed
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run tests: `composer lint:wpcs && npm run lint:scss`
-5. Submit a pull request
 
 ## License
 
